@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: traveloop-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: traveloop-frontend
+  template:
+    metadata:
+      labels:
+        app: traveloop-frontend
+    spec:
+      containers:
+      - name: traveloop-frontend
+        image: sreemathimanoharan/traveloop-frontend:v4
+        ports:
+        - containerPort: 80

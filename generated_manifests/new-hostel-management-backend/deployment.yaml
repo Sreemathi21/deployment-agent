@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: new-hostel-management-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: new-hostel-management-backend
+  template:
+    metadata:
+      labels:
+        app: new-hostel-management-backend
+    spec:
+      containers:
+      - name: new-hostel-management-backend
+        image: sreemathimanoharan/new-hostel-management-system-hostelmanagement-backend:latest
+        ports:
+        - containerPort: 5000

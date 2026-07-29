@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: team72-mini-erp-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: team72-mini-erp-frontend
+  template:
+    metadata:
+      labels:
+        app: team72-mini-erp-frontend
+    spec:
+      containers:
+      - name: team72-mini-erp-frontend
+        image: sreemathimanoharan/team72-mini-erp-frontend:v2
+        ports:
+        - containerPort: 80

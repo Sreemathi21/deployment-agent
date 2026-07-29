@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: new-hostel-management-frontend
+spec:
+  serviceName: new-hostel-management-frontend-service
+  replicas: 2
+  selector:
+    matchLabels:
+      app: new-hostel-management-frontend
+  template:
+    metadata:
+      labels:
+        app: new-hostel-management-frontend
+    spec:
+      containers:
+      - name: new-hostel-management-frontend
+        image: sreemathimanoharan/new-hostel-management-system-hostel-frontend:latest
+        ports:
+        - containerPort: 80

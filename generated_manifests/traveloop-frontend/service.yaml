@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: traveloop-frontend-service
+spec:
+  selector:
+    app: traveloop-frontend
+  ports:
+  - port: 80
+    targetPort: 80
+  type: NodePort

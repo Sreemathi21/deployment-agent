@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: team72-mini-erp-backend
+spec:
+  serviceName: team72-mini-erp-backend-service
+  replicas: 1
+  selector:
+    matchLabels:
+      app: team72-mini-erp-backend
+  template:
+    metadata:
+      labels:
+        app: team72-mini-erp-backend
+    spec:
+      containers:
+      - name: team72-mini-erp-backend
+        image: sreemathimanoharan/team72-mini-erp-backend:v2
+        ports:
+        - containerPort: 5000

@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hostel-management-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hostel-management-frontend
+  template:
+    metadata:
+      labels:
+        app: hostel-management-frontend
+    spec:
+      containers:
+      - name: hostel-management-frontend
+        image: sreemathimanoharan/hostel-management-system-hostel-frontend:latest
+        ports:
+        - containerPort: 80

@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: hostel-management-backend
+spec:
+  serviceName: hostel-management-backend-service
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hostel-management-backend
+  template:
+    metadata:
+      labels:
+        app: hostel-management-backend
+    spec:
+      containers:
+      - name: hostel-management-backend
+        image: sreemathimanoharan/hostel-management-system-hostelmanagement-backend:latest
+        ports:
+        - containerPort: 5000
